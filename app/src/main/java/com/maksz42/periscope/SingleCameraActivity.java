@@ -17,6 +17,7 @@ public class SingleCameraActivity extends AbstractPreviewActivity {
   private ImageButton muteButton;
   private float swipeDownX;
   private float swipeDownY;
+  private boolean swipeEnabled;
   private int swipeActivityWidth;
 
   @Override
@@ -38,7 +39,7 @@ public class SingleCameraActivity extends AbstractPreviewActivity {
 
   @Override
   public boolean onTouchEvent(MotionEvent event) {
-    if (!Settings.getInstance().getSwipeCamera()) return false;
+    if (!swipeEnabled) return false;
     switch (event.getAction()) {
       case MotionEvent.ACTION_DOWN -> {
         swipeDownX = event.getX();
@@ -99,6 +100,7 @@ public class SingleCameraActivity extends AbstractPreviewActivity {
     startCamera(cameraName);
 
     Settings settings = Settings.getInstance();
+    swipeEnabled = settings.getSwipeCamera();
     if (settings.getRtspEnabled()) {
       boolean audioEnabled = settings.getAudioEnabledByDefault();
       int initDrawableId;
