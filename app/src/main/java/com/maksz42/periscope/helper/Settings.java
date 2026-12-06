@@ -47,6 +47,7 @@ public class Settings {
   public final String RtspUserKey;
   public final String RtspPasswordKey;
   public final String KeepScreenOn;
+  public final String BackBtnExits;
 
 
   private static class Holder {
@@ -94,6 +95,7 @@ public class Settings {
     RtspUserKey = res.getString(R.string.rtsp_user_key);
     RtspPasswordKey = res.getString(R.string.rtsp_password_key);
     KeepScreenOn = res.getString(R.string.keep_screen_on_key);
+    BackBtnExits = res.getString(R.string.back_btn_exits_key);
   }
 
   private boolean getBoolean(String key) {
@@ -360,6 +362,15 @@ public class Settings {
 
   public Settings setKeepScreenOn(boolean value) {
     setBoolean(KeepScreenOn, value);
+    return this;
+  }
+
+  public boolean getBackBtnExits() {
+    return getBoolean(BackBtnExits);
+  }
+
+  public Settings setBackBtnExits(boolean value) {
+    setBoolean(BackBtnExits, value);
     return this;
   }
 }

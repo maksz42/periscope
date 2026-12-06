@@ -85,6 +85,11 @@
         android:defaultValue="true"
         />
     <CheckBoxPreference
+        android:title="@string/back_btn_exits"
+        android:key="@string/back_btn_exits_key"
+        android:defaultValue="false"
+        />
+    <CheckBoxPreference
         android:title="@string/autostart"
         android:key="@string/autostart_key"
         android:summary="@string/autostart_new_devices_warning"

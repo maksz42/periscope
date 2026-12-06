@@ -368,5 +368,9 @@ public class MatrixActivity extends AbstractPreviewActivity {
   }
 
   @Override
-  public void onBackPressed() { }
+  public void onBackPressed() {
+    if (Settings.getInstance().getBackBtnExits()) {
+      super.onBackPressed();
+    }
+  }
 }

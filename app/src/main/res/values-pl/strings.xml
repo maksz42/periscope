@@ -43,6 +43,7 @@
     <string name="audio_enabled_by_default">Włącz dźwięk domyślnie</string>
     <string name="single_camera_info">W widoku jednej kamery</string>
     <string name="keep_screen_on">Nie wygaszaj ekranu</string>
+    <string name="back_btn_exits">Przycisk wstecz zamyka aplikację</string>
     <string name="version">Wersja</string>
     <string name="rtsp_fetch_credentials">Pobierz poświadczenia RTSP</string>
     <string name="rtsp_fetch_credentials_error_generic">Błąd podczas pobierania poświadczeń RTSP.</string>
