@@ -32,6 +32,7 @@ public class SingleCameraActivity extends AbstractPreviewActivity {
   private String getAdjacentCamera(int direction) {
     String cameraName = cameraView.getMedia().getName();
     List<String> cameras = Settings.getInstance().getSelectedCameras();
+    if (cameras == null) return null;
     int idx = cameras.indexOf(cameraName);
     if (idx < 0) return null;
     return cameras.get((idx + direction + cameras.size()) % cameras.size());
