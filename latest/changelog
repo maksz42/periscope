@@ -1,7 +1,7 @@
-- Multi-camera audio support
-- RTSP improvements
-- Performance improvements
-- Smaller APK thanks to Zopfli compression
+- Add audio enabled by default setting
+- Add swipe to change camera
+- Add press back button to exit setting
+- RTSP and audio improvements
 
 Saved you a new tablet? Buy me a coffee! ☕
 ko-fi.com/maksz42
