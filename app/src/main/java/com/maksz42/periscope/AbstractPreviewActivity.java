@@ -308,6 +308,13 @@ public abstract class AbstractPreviewActivity extends Activity {
   protected void setPreview(View view) {
     View currentPreview = getPreview();
     ViewGroup parent = (ViewGroup) currentPreview.getParent();
+
+    LayoutTransition lt = null;
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.HONEYCOMB) {
+      lt = parent.getLayoutTransition();
+      parent.setLayoutTransition(null);
+    }
+
     int index = parent.indexOfChild(currentPreview);
     parent.removeView(currentPreview);
     if (view == null) {
@@ -316,6 +323,10 @@ public abstract class AbstractPreviewActivity extends Activity {
     }
     view.setId(R.id.preview_root);
     parent.addView(view, index, currentPreview.getLayoutParams());
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.HONEYCOMB) {
+      parent.setLayoutTransition(lt);
+    }
   }
 
   private TextView getWallpaperTextView() {
