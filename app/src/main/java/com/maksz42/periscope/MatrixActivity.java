@@ -278,12 +278,14 @@ public class MatrixActivity extends AbstractPreviewActivity {
           ignoreAspectRatio,
           false,
           timeout,
+          CameraPlayerHolder.offline && p != null,
           p
       );
       cameraView.setOnClickListener(v -> {
         CameraView cv = (CameraView) v;
         haltedCameraView = cv;
         CameraPlayerHolder.set(cv.detachPlayer());
+        CameraPlayerHolder.offline = cv.isOffline();
         Intent intent = new Intent(this, SingleCameraActivity.class);
         intent.putExtra("camera_name", cv.getMedia().getName());
         startActivity(intent);

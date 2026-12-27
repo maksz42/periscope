@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.MotionEvent;
 import android.widget.ImageButton;
 
+import com.maksz42.periscope.camera.CameraPlayer;
 import com.maksz42.periscope.frigate.Media;
 import com.maksz42.periscope.helper.CameraPlayerHolder;
 import com.maksz42.periscope.helper.Settings;
@@ -78,6 +79,7 @@ public class SingleCameraActivity extends AbstractPreviewActivity {
     Media.ImageFormat imageFormat = settings.getImageFormat();
     CameraView.DisplayImplementation displayImplementation = settings.getDisplayImplementation();
     Media media = new Media(cameraName, imageFormat, 80);
+    CameraPlayer p = CameraPlayerHolder.getAndClear(cameraName);
     cameraView = new CameraView(
         this,
         media,
@@ -85,7 +87,8 @@ public class SingleCameraActivity extends AbstractPreviewActivity {
         ignoreAspectRatio,
         true,
         timeout,
-        CameraPlayerHolder.getAndClear(cameraName)
+        CameraPlayerHolder.offline && p != null,
+        p
     );
     cameraView.setOnErrorListener(cameraViewErrorListener);
     showWallpaperMsg(null);
@@ -149,6 +152,7 @@ public class SingleCameraActivity extends AbstractPreviewActivity {
 
   private void cachePlayer() {
     CameraPlayerHolder.set(cameraView.detachPlayer());
+    CameraPlayerHolder.offline = cameraView.isOffline();
   }
 
   @Override

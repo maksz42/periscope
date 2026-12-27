@@ -6,7 +6,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.Closeable;
-import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -108,17 +107,14 @@ public final class Client {
     return closeableConnection;
   }
 
-  static InputStream openStream(String endpoint, boolean enableCompression)
+  static FrameInputStream openStream(String endpoint, boolean enableCompression)
       throws IOException, InterruptedException {
     CloseableConnection cc = openConnection(endpoint, enableCompression);
     try {
-      return new FilterInputStream(cc.getConnection().getInputStream()) {
-        @Override
-        public void close() throws IOException {
-          super.close();
-          cc.close();
-        }
-      };
+      HttpURLConnection conn = cc.getConnection();
+      InputStream in = conn.getInputStream();
+      boolean offline = Boolean.parseBoolean(conn.getHeaderField("X-Frigate-Offline"));
+      return new FrameInputStream(in, offline, cc);
     } catch (IOException e) {
       cc.close();
       throw e;

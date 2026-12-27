@@ -1,7 +1,6 @@
 package com.maksz42.periscope.frigate;
 
 import java.io.IOException;
-import java.io.InputStream;
 
 public class Media {
   public enum ImageFormat {
@@ -30,7 +29,7 @@ public class Media {
     return name;
   }
 
-  public InputStream getLatestFrameInputStream() throws IOException, InterruptedException {
+  public FrameInputStream getLatestFrameInputStream() throws IOException, InterruptedException {
     return Client.openStream(endpoint, false);
   }
 }

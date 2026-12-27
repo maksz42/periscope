@@ -41,15 +41,13 @@ public class CameraView extends FrameLayout {
 
   private final ProgressBar loader;
   private final TextView cameraNameTextView;
-  private final View focusView;
+  private final IndicatorView indicatorView;
   private CameraPlayer cameraPlayer;
   private final CameraDisplay cameraDisplay;
   private final Media media;
   private OnErrorListener onErrorListener;
   private OnNewFrameListener onNewFrameListener;
   private final short timeout;
-
-
 
   public CameraView(
       Context context,
@@ -58,6 +56,7 @@ public class CameraView extends FrameLayout {
       boolean ignoreAspectRatio,
       boolean drawLetterboxHW,
       short timeout,
+      boolean offline,
       CameraPlayer cameraPlayer
       ) {
     super(context);
@@ -77,10 +76,9 @@ public class CameraView extends FrameLayout {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
       setDefaultFocusHighlightEnabled(false);
     }
-    focusView = new View(context);
-    focusView.setBackgroundResource(R.drawable.border);
-    focusView.setVisibility(GONE);
-    addView(focusView, MATCH_PARENT, MATCH_PARENT);
+    indicatorView = new IndicatorView(context);
+    indicatorView.indicateOffline(offline);
+    addView(indicatorView, MATCH_PARENT, MATCH_PARENT);
 
     this.loader = new ProgressBar(context);
     if (frameBuffer != null && frameBuffer.getFrame() != null) {
@@ -109,8 +107,8 @@ public class CameraView extends FrameLayout {
 
   @Override
   protected void onFocusChanged(boolean gainFocus, int direction, @Nullable Rect previouslyFocusedRect) {
-    focusView.setVisibility(gainFocus ? VISIBLE : GONE);
     super.onFocusChanged(gainFocus, direction, previouslyFocusedRect);
+    indicatorView.indicateFocus(gainFocus);
   }
 
   public void setCameraNameVisible(boolean visible) {
@@ -132,11 +130,14 @@ public class CameraView extends FrameLayout {
     }
   }
 
-  private void onNewFrame() {
+  private void onNewFrame(boolean offline) {
     post(() -> {
+      indicatorView.indicateOffline(offline);
+
       if (cameraDisplay instanceof BitmapDisplay bitmapDisplay) {
         bitmapDisplay.invalidate();
       }
+
       setLoading(false);
       if (onNewFrameListener != null) {
         onNewFrameListener.onNewFrame(this);
@@ -179,6 +180,10 @@ public class CameraView extends FrameLayout {
       player.halt();
     }
     return player;
+  }
+
+  public boolean isOffline() {
+    return indicatorView.getOffline();
   }
 
   public CameraPlayer getPlayer() {

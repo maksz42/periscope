@@ -5,6 +5,9 @@ import android.util.Log;
 import com.maksz42.periscope.camera.CameraPlayer;
 
 public final class CameraPlayerHolder {
+  // TODO: refactor this abomination
+  public static boolean offline;
+
   private static final String TAG = "CameraPlayerHolder";
   private static CameraPlayer player;
 

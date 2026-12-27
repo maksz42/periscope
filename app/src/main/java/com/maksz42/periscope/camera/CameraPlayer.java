@@ -5,10 +5,10 @@ import android.os.Looper;
 
 import com.maksz42.periscope.buffering.FrameBuffer;
 import com.maksz42.periscope.camera.rtsp.RtspClient;
+import com.maksz42.periscope.frigate.FrameInputStream;
 import com.maksz42.periscope.frigate.Media;
 import com.maksz42.periscope.utils.LoggingRunnable;
 
-import java.io.InputStream;
 import java.io.InterruptedIOException;
 import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
@@ -17,7 +17,7 @@ import java.util.concurrent.TimeoutException;
 
 public class CameraPlayer {
   public interface OnNewFrameListener {
-    void onNewFrame();
+    void onNewFrame(boolean offline);
   }
 
   public interface OnErrorListener {
@@ -51,10 +51,10 @@ public class CameraPlayer {
         if (timeout > 0) {
           handler.postDelayed(timeoutAction, timeout);
         }
-        try (InputStream input = this.media.getLatestFrameInputStream()) {
+        try (FrameInputStream input = this.media.getLatestFrameInputStream()) {
           frameBuffer.decodeStream(input);
+          onNewFrame(input.offline);
         }
-        onNewFrame();
       } catch (InterruptedIOException ignored) {
       } catch (Exception e) {
         handler.post(() -> onError(e));
@@ -145,11 +145,11 @@ public class CameraPlayer {
     }
   }
 
-  private void onNewFrame() {
+  private void onNewFrame(boolean offline) {
     handler.removeCallbacks(timeoutAction);
     OnNewFrameListener listener = onNewFrameListener;
     if (listener != null) {
-      listener.onNewFrame();
+      listener.onNewFrame(offline);
     }
   }
 }
