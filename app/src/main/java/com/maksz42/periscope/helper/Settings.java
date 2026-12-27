@@ -284,12 +284,12 @@ public class Settings {
     return this;
   }
 
-  public boolean getAutostart() {
-    return getBoolean(AutostartKey);
+  public Periscope.AutostartMode getAutostart() {
+    return Periscope.AutostartMode.valueOf(getString(AutostartKey));
   }
 
-  public Settings setAutostart(boolean value) {
-    setBoolean(AutostartKey, value);
+  public Settings setAutostart(Periscope.AutostartMode mode) {
+    setString(AutostartKey, String.valueOf(mode));
     return this;
   }
 

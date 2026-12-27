@@ -16,4 +16,14 @@
         <item>JPG</item>
         <item>WEBP</item>
     </string-array>
+    <string-array name="autostart_entries">
+        <item>@string/autostart_off</item>
+        <item>@string/autostart_standard</item>
+        <item>@string/autostart_launcher</item>
+    </string-array>
+    <string-array name="autostart_values">
+        <item>OFF</item>
+        <item>STANDARD</item>
+        <item>LAUNCHER</item>
+    </string-array>
 </resources>

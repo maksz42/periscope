@@ -87,9 +87,24 @@ public class SettingsActivity extends PreferenceActivity implements SharedPrefer
 
     Preference autostart = findPreference(settings.AutostartKey);
     autostart.setOnPreferenceChangeListener((preference, newValue) -> {
-      BootReceiver.setEnabled(this, (Boolean) newValue);
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-        return requestSystemAlertWindowPermission();
+      switch (Periscope.AutostartMode.valueOf((String) newValue)) {
+        case OFF -> {
+          BootReceiver.setEnabled(this, false);
+          Periscope.setLauncherModeEnabled(false);
+        }
+        case STANDARD -> {
+          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            if (!requestSystemAlertWindowPermission()) {
+              return false;
+            }
+          }
+          BootReceiver.setEnabled(this, true);
+          Periscope.setLauncherModeEnabled(false);
+        }
+        case LAUNCHER -> {
+          BootReceiver.setEnabled(this, false);
+          Periscope.setLauncherModeEnabled(true);
+        }
       }
       return true;
     });
