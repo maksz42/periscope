@@ -85,16 +85,34 @@ public class SettingsActivity extends PreferenceActivity implements SharedPrefer
       findPreference(settings.ImageFormatKey).setEnabled(false);
     }
 
-    ListPreference autostart = (ListPreference) findPreference(settings.AutostartKey);
+    ListPreference autostart = (ListPreference) findPreference(getString(R.string.autostart_key));
     Preference backBtnExits = findPreference(settings.BackBtnExits);
-    Periscope.AutostartMode autostartMode = Periscope.AutostartMode.valueOf(autostart.getValue());
-    if (autostartMode == Periscope.AutostartMode.LAUNCHER) {
+    boolean bootReceiverEnabled = BootReceiver.getEnabled();
+    boolean launcherEnabled = Periscope.getLauncherModeEnabled();
+
+    Periscope.AutostartMode autostartMode;
+    if (!bootReceiverEnabled && !launcherEnabled) {
+      autostartMode = Periscope.AutostartMode.OFF;
+    } else if (bootReceiverEnabled && !launcherEnabled) {
+      autostartMode = Periscope.AutostartMode.STANDARD;
+    } else if (!bootReceiverEnabled) {
+      autostartMode = Periscope.AutostartMode.LAUNCHER;
       backBtnExits.setEnabled(false);
+    } else {
+      Log.w(TAG, "Invalid autostart state");
+      BootReceiver.setEnabled(false);
+      Periscope.setLauncherModeEnabled(false);
+      autostartMode = Periscope.AutostartMode.OFF;
     }
+    autostart.setValue(autostartMode.name());
+    autostart.setSummary(autostart.getEntry());
+
     autostart.setOnPreferenceChangeListener((preference, newValue) -> {
-      switch (Periscope.AutostartMode.valueOf((String) newValue)) {
+      String v = (String) newValue;
+
+      switch (Periscope.AutostartMode.valueOf(v)) {
         case OFF -> {
-          BootReceiver.setEnabled(this, false);
+          BootReceiver.setEnabled(false);
           Periscope.setLauncherModeEnabled(false);
           backBtnExits.setEnabled(true);
         }
@@ -104,16 +122,19 @@ public class SettingsActivity extends PreferenceActivity implements SharedPrefer
               return false;
             }
           }
-          BootReceiver.setEnabled(this, true);
           Periscope.setLauncherModeEnabled(false);
+          BootReceiver.setEnabled(true);
           backBtnExits.setEnabled(true);
         }
         case LAUNCHER -> {
-          BootReceiver.setEnabled(this, false);
+          BootReceiver.setEnabled(false);
           Periscope.setLauncherModeEnabled(true);
           backBtnExits.setEnabled(false);
         }
       }
+
+      ListPreference a = (ListPreference) preference;
+      a.setSummary(a.getEntries()[a.findIndexOfValue(v)]);
       return true;
     });
 

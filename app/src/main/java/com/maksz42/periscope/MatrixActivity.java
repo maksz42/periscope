@@ -372,7 +372,7 @@ public class MatrixActivity extends AbstractPreviewActivity {
   @Override
   public void onBackPressed() {
     Settings settings = Settings.getInstance();
-    if (settings.getBackBtnExits() && settings.getAutostart() != Periscope.AutostartMode.LAUNCHER) {
+    if (settings.getBackBtnExits() && !Periscope.getLauncherModeEnabled()) {
       super.onBackPressed();
     }
   }

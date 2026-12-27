@@ -7,7 +7,8 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 
 public class BootReceiver extends BroadcastReceiver {
-  public static void setEnabled(Context context, boolean enable) {
+  public static void setEnabled(boolean enable) {
+    Context context = Periscope.getInstance();
     ComponentName componentName = new ComponentName(context, BootReceiver.class);
     int newState = enable
         ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
@@ -20,7 +21,8 @@ public class BootReceiver extends BroadcastReceiver {
         );
   }
 
-  public static boolean getEnabled(Context context) {
+  public static boolean getEnabled() {
+    Context context = Periscope.getInstance();
     ComponentName componentName = new ComponentName(context, BootReceiver.class);
     int state = context.getPackageManager().getComponentEnabledSetting(componentName);
     return state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED;

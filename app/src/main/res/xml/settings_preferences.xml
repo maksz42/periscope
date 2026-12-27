@@ -89,7 +89,7 @@
         android:key="@string/autostart_key"
         android:entries="@array/autostart_entries"
         android:entryValues="@array/autostart_values"
-        android:defaultValue="OFF"
+        android:persistent="false"
         />
     <CheckBoxPreference
         android:title="@string/back_btn_exits"

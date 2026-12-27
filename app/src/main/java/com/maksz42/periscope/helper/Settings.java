@@ -38,7 +38,6 @@ public class Settings {
   public final String AutoCheckForUpdatesKey;
   public final String DisableCertVerificationKey;
   public final String NextUpdateCheckTimeKey;
-  public final String AutostartKey;
   public final String HideStatusBarKey;
   public final String HideNavBarKey;
   public final String AudioEnabledByDefaultKey;
@@ -86,7 +85,6 @@ public class Settings {
     AutoCheckForUpdatesKey = res.getString(R.string.auto_check_for_updates_key);
     DisableCertVerificationKey = res.getString(R.string.disable_cert_verification_key);
     NextUpdateCheckTimeKey = res.getString(R.string.next_update_check_time_key);
-    AutostartKey = res.getString(R.string.autostart_key);
     HideStatusBarKey = res.getString(R.string.hide_status_bar_key);
     HideNavBarKey = res.getString(R.string.hide_nav_bar_key);
     AudioEnabledByDefaultKey = res.getString(R.string.audio_enabled_by_default_key);
@@ -281,15 +279,6 @@ public class Settings {
 
   public Settings setNextUpdateCheckTime(long value) {
     setLong(NextUpdateCheckTimeKey, value);
-    return this;
-  }
-
-  public Periscope.AutostartMode getAutostart() {
-    return Periscope.AutostartMode.valueOf(getString(AutostartKey));
-  }
-
-  public Settings setAutostart(Periscope.AutostartMode mode) {
-    setString(AutostartKey, String.valueOf(mode));
     return this;
   }
 

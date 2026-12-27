@@ -36,6 +36,12 @@ public class Periscope extends Application {
         );
   }
 
+  public static boolean getLauncherModeEnabled() {
+    ComponentName componentName = new ComponentName(instance, BuildConfig.APPLICATION_ID + ".Launcher");
+    int state = instance.getPackageManager().getComponentEnabledSetting(componentName);
+    return state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED;
+  }
+
   @Override
   public void onCreate() {
     super.onCreate();
