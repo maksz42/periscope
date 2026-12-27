@@ -84,17 +84,17 @@
         android:key="@string/keep_screen_on_key"
         android:defaultValue="true"
         />
-    <CheckBoxPreference
-        android:title="@string/back_btn_exits"
-        android:key="@string/back_btn_exits_key"
-        android:defaultValue="false"
-        />
     <ListPreference
         android:title="@string/autostart"
         android:key="@string/autostart_key"
         android:entries="@array/autostart_entries"
         android:entryValues="@array/autostart_values"
         android:defaultValue="OFF"
+        />
+    <CheckBoxPreference
+        android:title="@string/back_btn_exits"
+        android:key="@string/back_btn_exits_key"
+        android:defaultValue="false"
         />
     <CheckBoxPreference
         android:title="@string/auto_check_for_updates"

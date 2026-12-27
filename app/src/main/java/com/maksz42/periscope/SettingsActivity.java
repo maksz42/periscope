@@ -85,12 +85,18 @@ public class SettingsActivity extends PreferenceActivity implements SharedPrefer
       findPreference(settings.ImageFormatKey).setEnabled(false);
     }
 
-    Preference autostart = findPreference(settings.AutostartKey);
+    ListPreference autostart = (ListPreference) findPreference(settings.AutostartKey);
+    Preference backBtnExits = findPreference(settings.BackBtnExits);
+    Periscope.AutostartMode autostartMode = Periscope.AutostartMode.valueOf(autostart.getValue());
+    if (autostartMode == Periscope.AutostartMode.LAUNCHER) {
+      backBtnExits.setEnabled(false);
+    }
     autostart.setOnPreferenceChangeListener((preference, newValue) -> {
       switch (Periscope.AutostartMode.valueOf((String) newValue)) {
         case OFF -> {
           BootReceiver.setEnabled(this, false);
           Periscope.setLauncherModeEnabled(false);
+          backBtnExits.setEnabled(true);
         }
         case STANDARD -> {
           if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -100,10 +106,12 @@ public class SettingsActivity extends PreferenceActivity implements SharedPrefer
           }
           BootReceiver.setEnabled(this, true);
           Periscope.setLauncherModeEnabled(false);
+          backBtnExits.setEnabled(true);
         }
         case LAUNCHER -> {
           BootReceiver.setEnabled(this, false);
           Periscope.setLauncherModeEnabled(true);
+          backBtnExits.setEnabled(false);
         }
       }
       return true;
