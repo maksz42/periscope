@@ -54,7 +54,8 @@
         <receiver android:name=".UpdateManager$InstallReceiver" />
         <receiver
             android:name=".BootReceiver"
-            android:exported="false">
+            android:exported="false"
+            android:enabled="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>

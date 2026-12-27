@@ -36,13 +36,5 @@ public class Periscope extends Application {
     if (settings.getProtocol() == Client.Protocol.HTTPS) {
       Net.configureSSLSocketFactory(this, settings.getDisableCertVerification());
     }
-
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
-        && !android.provider.Settings.canDrawOverlays(this)) {
-      BootReceiver.setEnabled(this, false);
-      settings.setAutostart(false).apply();
-    } else {
-      BootReceiver.setEnabled(this, settings.getAutostart());
-    }
   }
 }
