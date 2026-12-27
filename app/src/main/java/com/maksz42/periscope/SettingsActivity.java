@@ -94,7 +94,13 @@ public class SettingsActivity extends PreferenceActivity implements SharedPrefer
     if (!bootReceiverEnabled && !launcherEnabled) {
       autostartMode = Periscope.AutostartMode.OFF;
     } else if (bootReceiverEnabled && !launcherEnabled) {
-      autostartMode = Periscope.AutostartMode.STANDARD;
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !android.provider.Settings.canDrawOverlays(this)) {
+        Log.w(TAG, "Overlay permission revoked");
+        BootReceiver.setEnabled(false);
+        autostartMode = Periscope.AutostartMode.OFF;
+      } else {
+        autostartMode = Periscope.AutostartMode.STANDARD;
+      }
     } else if (!bootReceiverEnabled) {
       autostartMode = Periscope.AutostartMode.LAUNCHER;
       backBtnExits.setEnabled(false);
