@@ -26,4 +26,42 @@
         <item>STANDARD</item>
         <item>LAUNCHER</item>
     </string-array>
+    <string-array name="matrix_height_entries" translatable="false">
+        <item>@string/matrix_original</item>
+        <item>180 px</item>
+        <item>240 px</item>
+        <item>288 px</item>
+        <item>360 px</item>
+        <item>480 px</item>
+        <item>540 px</item>
+        <item>720 px</item>
+    </string-array>
+    <string-array name="matrix_height_values" translatable="false">
+        <item>0</item>
+        <item>180</item>
+        <item>240</item>
+        <item>288</item>
+        <item>360</item>
+        <item>480</item>
+        <item>540</item>
+        <item>720</item>
+    </string-array>
+    <string-array name="matrix_quality_entries" translatable="false">
+        <item>@string/matrix_default</item>
+        <item>40</item>
+        <item>50</item>
+        <item>60</item>
+        <item>70</item>
+        <item>80</item>
+        <item>90</item>
+    </string-array>
+    <string-array name="matrix_quality_values" translatable="false">
+        <item>-1</item>
+        <item>40</item>
+        <item>50</item>
+        <item>60</item>
+        <item>70</item>
+        <item>80</item>
+        <item>90</item>
+    </string-array>
 </resources>

@@ -12,6 +12,10 @@ public class Media {
   public final String endpoint;
 
   public Media(String name, ImageFormat format, int quality) {
+    this(name, format, quality, 0);
+  }
+
+  public Media(String name, ImageFormat format, int quality, int height) {
     this.name = name;
     StringBuilder sb = new StringBuilder()
         .append("api/")
@@ -21,6 +25,9 @@ public class Media {
     // Frigate defaults to 70
     if (quality >= 0) {
       sb.append("?quality=").append(quality);
+    }
+    if (height > 0) {
+      sb.append(quality >= 0 ? "&height=" : "?height=").append(height);
     }
     this.endpoint = sb.toString();
   }

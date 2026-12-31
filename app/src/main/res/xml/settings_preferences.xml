@@ -52,6 +52,20 @@
         android:defaultValue="JPG"
         />
     <ListPreference
+        android:title="@string/matrix_height"
+        android:key="@string/matrix_height_key"
+        android:entries="@array/matrix_height_entries"
+        android:entryValues="@array/matrix_height_values"
+        android:defaultValue="0"
+        />
+    <ListPreference
+        android:title="@string/matrix_quality"
+        android:key="@string/matrix_quality_key"
+        android:entries="@array/matrix_quality_entries"
+        android:entryValues="@array/matrix_quality_values"
+        android:defaultValue="-1"
+        />
+    <ListPreference
         android:title="@string/display_implementation"
         android:key="@string/display_implementation_key"
         android:entries="@array/display_implementation_entries"

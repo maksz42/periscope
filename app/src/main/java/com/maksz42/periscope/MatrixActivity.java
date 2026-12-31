@@ -262,6 +262,8 @@ public class MatrixActivity extends AbstractPreviewActivity {
     boolean ignoreAspectRatio = settings.getIgnoreAspectRatio();
     short timeout = settings.getTimeout();
     Media.ImageFormat imageFormat = settings.getImageFormat();
+    int matrixHeight = settings.getMatrixHeight();
+    int matrixQuality = settings.getMatrixQuality();
     CameraView.DisplayImplementation displayImplementation = settings.getDisplayImplementation();
     CameraPlayer cachedPlayer = CameraPlayerHolder.getAndClear(null);
     String cachedPlayerName = (cachedPlayer != null) ? cachedPlayer.getMedia().getName() : null;
@@ -273,7 +275,7 @@ public class MatrixActivity extends AbstractPreviewActivity {
       }
       CameraView cameraView = new CameraView(
           this,
-          new Media(cameraName, imageFormat, -1),
+          new Media(cameraName, imageFormat, matrixQuality, matrixHeight),
           displayImplementation,
           ignoreAspectRatio,
           false,

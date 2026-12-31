@@ -30,6 +30,8 @@ public class Settings {
   public final String ProtocolKey;
   public final String TimeoutKey;
   public final String ImageFormatKey;
+  public final String MatrixHeightKey;
+  public final String MatrixQualityKey;
   public final String DisplayImplementationKey;
   public final String UserKey;
   public final String PasswordKey;
@@ -76,6 +78,8 @@ public class Settings {
     IntervalKey = res.getString(R.string.interval_key);
     ProtocolKey = res.getString(R.string.protocol_key);
     TimeoutKey = res.getString(R.string.timeout_key);
+    MatrixHeightKey = res.getString(R.string.matrix_height_key);
+    MatrixQualityKey = res.getString(R.string.matrix_quality_key);
     ImageFormatKey = res.getString(R.string.image_format_key);
     DisplayImplementationKey = res.getString(R.string.display_implementation_key);
     UserKey = res.getString(R.string.user_key);
@@ -189,6 +193,14 @@ public class Settings {
   public Settings setTimeout(short value) {
     setString(HostKey, String.valueOf(value));
     return this;
+  }
+
+  public int getMatrixHeight() {
+    return Integer.parseInt(prefs.getString(MatrixHeightKey, "0"));
+  }
+
+  public int getMatrixQuality() {
+    return Integer.parseInt(prefs.getString(MatrixQualityKey, "-1"));
   }
 
   public Media.ImageFormat getImageFormat() {
