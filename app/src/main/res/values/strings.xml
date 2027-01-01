@@ -57,4 +57,8 @@
     <string name="rtsp_fetch_credentials_error_generic">Error while fetching RTSP credentials.</string>
     <string name="rtsp_fetch_credentials_error_env">Can\'t fetch RTSP credentials if set through environment variables.</string>
     <string name="rtsp_fetch_credentials_success">RTSP credentials fetched successfully.</string>
+    <string name="matrix_height">Matrix image height</string>
+    <string name="matrix_quality">Matrix image quality</string>
+    <string name="matrix_original">Original</string>
+    <string name="matrix_default">Frigate default</string>
 </resources>

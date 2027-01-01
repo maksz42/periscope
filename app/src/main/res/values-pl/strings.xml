@@ -51,4 +51,8 @@
     <string name="rtsp_fetch_credentials_error_generic">Błąd podczas pobierania poświadczeń RTSP.</string>
     <string name="rtsp_fetch_credentials_error_env">Nie można pobrać poświadczeń RTSP jeżeli są ustawione za pomocą zmiennych środowiskowych.</string>
     <string name="rtsp_fetch_credentials_success">Poświadczenia RTSP pobrano pomyślnie.</string>
+    <string name="matrix_height">Wysokość obrazu w siatce</string>
+    <string name="matrix_quality">Jakość obrazu w siatce</string>
+    <string name="matrix_original">Oryginalna</string>
+    <string name="matrix_default">Domyślna wartość Frigate</string>
 </resources>
